@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation';
+import PageHero from '../components/PageHero';
+import ServicesAlternatingLayout from '../components/ServicesAlternatingLayout';
+import ServiceAreas from '../components/ServiceAreas';
+import CTA from '../components/CTA';
+import Footer from '../components/Footer';
+import ScrollDepthTracker from '../components/ScrollDepthTracker';
+
+const title = "Our Roofing Services | IC Roofing & Property Maintenance - Kilmarnock, Ayrshire & Scotland";
+const description = "Professional roofing services in Kilmarnock, Ayrshire and across Scotland. New roofs, re-roofs, roof repairs, emergency roofing, chimney work, re-pointing, moss removal, and property maintenance. Free quotes and fast response.";
+const canonical = "https://icroofingayrshire.co.uk/services";
+---
+
+<Layout title={title} description={description} canonical={canonical}>
+  <main class="min-h-screen">
+    <ScrollDepthTracker client:load />
+    <Navigation client:load />
+    <PageHero 
+      client:load 
+      backgroundImage="/Services/reroof.jpg"
+      title="Our Roofing Services"
+      subtitle="Kilmarnock, Ayrshire & All of Scotland"
+      description="Professional roofing specialists delivering quality roof repairs, new roofs, emergency call-outs, chimney work, re-pointing, and moss removal across Ayrshire and Scotland. Free quotes, fast response, and craftsmanship you can trust."
+    />
+    <div class="pt-16">
+      <ServicesAlternatingLayout client:load />
+      <ServiceAreas client:load />
+      <CTA client:load />
+      <Footer client:load />
+    </div>
+  </main>
+</Layout>
+

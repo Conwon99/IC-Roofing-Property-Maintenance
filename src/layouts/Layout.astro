@@ -1,0 +1,143 @@
+---
+import '../index.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  image?: string;
+  robots?: string;
+}
+
+const {
+  title = "IC Roofing & Property Maintenance | Roofing Specialists Covering All of Scotland",
+  description = "IC Roofing & Property Maintenance provides trusted roofing repairs, new roofs, emergency call-outs, chimney work, and moss removal. Based in Kilmarnock and serving Ayrshire and all of Scotland with fast, reliable service and free quotes.",
+  canonical = "https://icroofingayrshire.co.uk/",
+  image = "https://icroofingayrshire.co.uk/Logo/icroofing-removebg-preview.png",
+  robots = "index, follow"
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content="roof repairs ayrshire, roofing contractors kilmarnock, emergency roofing scotland, chimney repointing ayrshire, moss removal roofing, new roofs scotland, roof maintenance kilmarnock, ic roofing & property maintenance, roofing specialists kilmarnock, reliable roofing ayrshire" />
+    <meta name="author" content="IC Roofing & Property Maintenance" />
+    <meta name="robots" content={robots} />
+    <meta name="language" content="English" />
+    <meta name="geo.region" content="GB-SCT" />
+    <meta name="geo.placename" content="Ayrshire & Glasgow, Scotland" />
+    
+    <!-- Google Analytics -->
+    <script is:inline define:vars={{ gtagId: "G-6CMJ7GLMSY" }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', gtagId);
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6CMJ7GLMSY"></script>
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href={canonical} />
+    
+    <!-- Enhanced JSON-LD Schema for LocalBusiness -->
+    <script type="application/ld+json" set:html={`${JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": ["LocalBusiness", "RoofingContractor", "HomeAndConstructionBusiness"],
+      "name": "IC Roofing & Property Maintenance",
+      "alternateName": "IC Roofing",
+      "description": description,
+      "url": canonical,
+      "telephone": "+447856094070",
+      "email": "icroofingayrshire@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Kilmarnock",
+        "addressRegion": "Ayrshire",
+        "addressCountry": "United Kingdom"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": "55.6117",
+        "longitude": "-4.4958"
+      },
+      "areaServed": [
+        { "@type": "City", "name": "Kilmarnock", "containedInPlace": { "@type": "AdministrativeArea", "name": "Ayrshire" } },
+        { "@type": "AdministrativeArea", "name": "Ayrshire", "containedInPlace": { "@type": "Country", "name": "Scotland" } },
+        { "@type": "AdministrativeArea", "name": "Scotland" }
+      ],
+      "serviceType": [
+        "Roof Repairs", "New Roofs & Re-roofs", "Emergency Roofing", "Chimney Work",
+        "Re-pointing", "Moss Removal", "Roof Cleaning", "Property Maintenance",
+        "Storm Damage Repairs", "Fencing Installation"
+      ],
+      "openingHours": [
+        "Mo-Su 00:00-23:59"
+      ],
+      "priceRange": "$$",
+      "image": [
+        "https://icroofingayrshire.co.uk/Hero/heroj.jpg",
+        "https://icroofingayrshire.co.uk/Logo/icroofing-removebg-preview.png"
+      ],
+      "logo": "https://icroofingayrshire.co.uk/Logo/icroofing-removebg-preview.png",
+      "sameAs": [
+        "https://www.facebook.com/profile.php?id=61572246066567",
+        "https://www.instagram.com/icroofingayrshire"
+      ],
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5",
+        "reviewCount": "5",
+        "bestRating": "5",
+        "worstRating": "1"
+      }
+    })}`} />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/Logo/icroofing-removebg-preview.png" />
+    <link rel="alternate icon" href="/Logo/icroofing-removebg-preview.png" />
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-35QPRJ2GD9"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-35QPRJ2GD9');
+    </script>
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image:width" content="800" />
+    <meta property="og:image:height" content="800" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:alt" content="IC Roofing & Property Maintenance Logo" />
+    <meta property="og:site_name" content="IC Roofing & Property Maintenance" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content="IC Roofing & Property Maintenance Logo" />
+    
+    <meta name="theme-color" content="#991b1b" />
+    <meta name="msapplication-TileColor" content="#991b1b" />
+    <meta name="msapplication-TileImage" content="https://icroofingayrshire.co.uk/Logo/icroofing-removebg-preview.png" />
+  </head>
+
+  <body>
+    <slot />
+  </body>
+</html>
+

@@ -1,0 +1,36 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navigation from '../../components/Navigation';
+import PageHero from '../../components/PageHero';
+import ServiceDetail from '../../components/ServiceDetail';
+import Footer from '../../components/Footer';
+import ScrollDepthTracker from '../../components/ScrollDepthTracker';
+import { getServiceBySlug } from '../../utils/serviceData';
+
+const service = getServiceBySlug('new-roofs-re-roofs');
+const title = service ? `${service.title} | IC Roofing & Property Maintenance` : "New Roofs & Re-roofs | IC Roofing";
+const description = service ? service.description : "Complete roof installations and full re-roofs with quality materials and professional finish.";
+const canonical = service ? `https://icroofingayrshire.co.uk/services/${service.slug}` : "https://icroofingayrshire.co.uk/services/new-roofs-re-roofs";
+---
+
+<Layout title={title} description={description} canonical={canonical}>
+  <main class="min-h-screen">
+    <ScrollDepthTracker client:load />
+    <Navigation client:load />
+    {service && (
+      <>
+        <PageHero 
+          client:load 
+          backgroundImage={service.image}
+          title={service.title}
+          description={service.description}
+          showContactButtons={false}
+        />
+        <div class="pt-16">
+          <ServiceDetail client:load service={service} />
+          <Footer client:load />
+        </div>
+      </>
+    )}
+  </main>
+</Layout>

@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation';
+import PageHero from '../components/PageHero';
+import LocationsList from '../components/LocationsList';
+import CTA from '../components/CTA';
+import Footer from '../components/Footer';
+import ScrollDepthTracker from '../components/ScrollDepthTracker';
+
+const title = "Service Locations | IC Roofing & Property Maintenance - Ayrshire & Scotland";
+const description = "IC Roofing & Property Maintenance provides comprehensive roofing services throughout Ayrshire including Kilmarnock, Ayr, Irvine, Troon, and across Scotland. 24/7 emergency service available.";
+const canonical = "https://icroofingayrshire.co.uk/locations";
+---
+
+<Layout title={title} description={description} canonical={canonical}>
+  <main class="min-h-screen">
+    <ScrollDepthTracker client:load />
+    <Navigation client:load />
+    <PageHero 
+      client:load 
+      backgroundImage="/Hero/heroj.jpg"
+      title="Service Locations"
+      description="Mobile roofing services across Ayrshire and Scotland. Our strategically positioned team ensures rapid response times for emergency repairs and on-site roofing services throughout Kilmarnock, Ayr, Irvine, and beyond."
+      showContactButtons={false}
+    />
+    <div class="pt-16">
+      <LocationsList client:load />
+      <CTA client:load />
+      <Footer client:load />
+    </div>
+  </main>
+</Layout>
+

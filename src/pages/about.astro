@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation';
+import PageHero from '../components/PageHero';
+import AboutUs from '../components/AboutUs';
+import ServiceAreas from '../components/ServiceAreas';
+import CTA from '../components/CTA';
+import Footer from '../components/Footer';
+import ScrollDepthTracker from '../components/ScrollDepthTracker';
+
+const title = "About Us | IC Roofing & Property Maintenance - Kilmarnock, Ayrshire & Scotland";
+const description = "Learn about IC Roofing & Property Maintenance, a family-run roofing specialist based in Kilmarnock. Led by Iain and Conner, we deliver reliable roof repairs, re-roofs, chimney work, and property maintenance across Scotland.";
+const canonical = "https://icroofingayrshire.co.uk/about";
+---
+
+<Layout title={title} description={description} canonical={canonical}>
+  <main class="min-h-screen">
+    <ScrollDepthTracker client:load />
+    <Navigation client:load />
+    <PageHero 
+      client:load 
+      backgroundImage="/Hero/heroj.jpg"
+      title="About IC Roofing"
+      description="Family-run roofing specialists delivering quality workmanship and reliable service across Kilmarnock, Ayrshire and all of Scotland. Trusted for rapid response, honest pricing, and work that stands up to Scotland's toughest weather."
+      showContactButtons={false}
+    />
+    <div class="pt-16">
+      <AboutUs client:load />
+      <ServiceAreas client:load />
+      <CTA client:load />
+      <Footer client:load />
+    </div>
+  </main>
+</Layout>
+

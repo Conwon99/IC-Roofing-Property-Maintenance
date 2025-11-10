@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation';
+import PageHero from '../components/PageHero';
+import ContactSection from '../components/ContactSection';
+import Footer from '../components/Footer';
+import ScrollDepthTracker from '../components/ScrollDepthTracker';
+
+const title = "Contact Us | IC Roofing & Property Maintenance - Free Quotes in Kilmarnock, Ayrshire & Scotland";
+const description = "Contact IC Roofing & Property Maintenance for free, no-obligation quotes. Call 07856 094070, message us on WhatsApp, or use our contact form. Serving Kilmarnock, Ayrshire and all of Scotland.";
+const canonical = "https://icroofingayrshire.co.uk/contact";
+---
+
+<Layout title={title} description={description} canonical={canonical}>
+  <main class="min-h-screen">
+    <ScrollDepthTracker client:load />
+    <Navigation client:load />
+    <PageHero 
+      client:load 
+      backgroundImage="/Hero/heroj.jpg"
+      title="Contact Us"
+      description="Get in touch with IC Roofing & Property Maintenance for free quotes on all your roofing needs. We're available 24/7 for emergencies and always happy to discuss your project."
+      showContactButtons={false}
+    />
+    <div class="pt-16">
+      <ContactSection client:load />
+      <Footer client:load />
+    </div>
+  </main>
+</Layout>
+

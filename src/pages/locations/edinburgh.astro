@@ -1,0 +1,39 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navigation from '../../components/Navigation';
+import PageHero from '../../components/PageHero';
+import LocationDetail from '../../components/LocationDetail';
+import Footer from '../../components/Footer';
+import ScrollDepthTracker from '../../components/ScrollDepthTracker';
+
+const location = {
+  name: "Edinburgh",
+  description: "Professional roofing services in Edinburgh and the Lothians. IC Roofing provides 24/7 emergency roofing repairs and comprehensive roof maintenance throughout Edinburgh and surrounding areas.",
+  serviceAreas: ["Edinburgh", "Musselburgh", "Livingston", "Dalkeith", "Penicuik", "Bonnyrigg"],
+  commonServiceLocations: ["City centre", "Historic properties", "Residential areas", "Commercial districts", "Suburban areas"],
+  responseTime: "Fast response - call for current availability"
+};
+
+const title = `Roofing Services in ${location.name} | IC Roofing & Property Maintenance`;
+const description = location.description;
+const canonical = `https://icroofingayrshire.co.uk/locations/edinburgh`;
+---
+
+<Layout title={title} description={description} canonical={canonical}>
+  <main class="min-h-screen">
+    <ScrollDepthTracker client:load />
+    <Navigation client:load />
+    <PageHero 
+      client:load 
+      backgroundImage="/Hero/heroj.jpg"
+      title={`Professional Roofing Services in ${location.name}`}
+      description={location.description}
+      showContactButtons={false}
+    />
+    <div class="pt-16">
+      <LocationDetail client:load location={location} />
+      <Footer client:load />
+    </div>
+  </main>
+</Layout>
+
