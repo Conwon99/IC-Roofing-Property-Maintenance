@@ -115,7 +115,7 @@ const Hero = () => {
                   Professional
                   <img 
                     src="/undelrine svg1.svg" 
-                    alt="" 
+                    alt="Decorative underline" 
                     className="absolute top-1/2 left-0 w-full h-12 sm:h-16 md:h-20 lg:h-24 object-contain -z-10 max-w-full overflow-hidden"
                   />
                 </span>{" "}

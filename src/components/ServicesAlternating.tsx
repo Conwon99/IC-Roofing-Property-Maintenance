@@ -38,7 +38,7 @@ const ServicesAlternating = () => {
                   <div className="relative overflow-hidden rounded-2xl shadow-lg">
                     <LazyImage
                       src={service.image}
-                      alt={`${service.title} service image`}
+                      alt={`Professional ${service.title} in Kilmarnock, Ayrshire - IC Roofing services`}
                       className="w-full h-[400px] object-cover"
                     />
                   </div>

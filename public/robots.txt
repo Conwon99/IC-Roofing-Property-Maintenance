@@ -1,5 +1,5 @@
-# Robots.txt for RB Joinery
-# https://rbjoinery.com/
+# Robots.txt for IC Roofing & Property Maintenance
+# https://icroofingayrshire.co.uk/
 
 User-agent: *
 Allow: /
@@ -34,7 +34,7 @@ User-agent: LinkedInBot
 Allow: /
 
 # Sitemap location
-Sitemap: https://rbjoinery.com/sitemap.xml
+Sitemap: https://icroofingayrshire.co.uk/sitemap.xml
 
 # Crawl delay (helps with server load)
 Crawl-delay: 1

@@ -81,25 +81,15 @@ const Navigation = () => {
   const handleAboutClick = () => {
     trackNavigation('about');
     setIsMenuOpen(false);
-    if (isHomePage) {
-      // On homepage, scroll to about section
-      scrollToSection("about");
-    } else {
-      // On other pages, navigate to about page
-      window.location.href = "/about";
-    }
+    // Always navigate to about page
+    window.location.href = "/about";
   };
 
   const handleContactClick = () => {
     trackNavigation('contact');
     setIsMenuOpen(false);
-    if (isHomePage) {
-      // On homepage, scroll to contact form section
-      scrollToSection("contact-form");
-    } else {
-      // On other pages, navigate to contact page
-      window.location.href = "/contact";
-    }
+    // Always navigate to contact page
+    window.location.href = "/contact";
   };
 
   const handleLocationsClick = () => {

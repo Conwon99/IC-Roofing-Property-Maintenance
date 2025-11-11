@@ -35,7 +35,7 @@ const ServicesGrid = () => {
               <div className="aspect-[4/3] overflow-hidden">
                 <img
                   src={service.image}
-                  alt={`${service.title} service image`}
+                  alt={`Professional ${service.title} in Kilmarnock, Ayrshire - IC Roofing services`}
                   className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-110"
                 />
               </div>

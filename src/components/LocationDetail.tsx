@@ -2,9 +2,11 @@ import { MapPin, Phone, Clock, Check } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { Button } from "@/components/ui/button";
 import { trackPhoneCall, trackWhatsAppClick, trackQuoteRequest } from "@/utils/analytics";
+import { LOCATION_CONTENT, getLocationContent } from "@/utils/locationContent";
 
 type LocationDetail = {
   name: string;
+  slug: string;
   description: string;
   serviceAreas: string[];
   commonServiceLocations: string[];
@@ -52,6 +54,10 @@ const LocationDetail = ({ location }: LocationDetailProps) => {
     "Commercial & Residential - Projects of all sizes"
   ];
 
+  // Get expanded content for this location
+  const content = LOCATION_CONTENT[location.slug.toLowerCase()] || 
+    getLocationContent(location.name, location.serviceAreas, location.commonServiceLocations);
+
   return (
     <section className="py-20 px-4 bg-gradient-to-b from-background to-[hsl(var(--muted))]">
       <div className="container mx-auto max-w-7xl">
@@ -59,10 +65,36 @@ const LocationDetail = ({ location }: LocationDetailProps) => {
         <div className="mb-16">
           <div className="max-w-4xl">
             <h1 className="font-display text-4xl lg:text-5xl font-bold text-[hsl(var(--asphalt-grey))] mb-6">
-              Professional Roofing Services in {location.name}
+              Professional Roofing Services in {location.name}, Ayrshire
             </h1>
-            <p className="text-xl text-[hsl(var(--asphalt-grey))] opacity-80 leading-relaxed mb-8">
-              {location.description}
+            <div className="prose prose-lg max-w-none text-[hsl(var(--asphalt-grey))]">
+              <p className="text-xl leading-relaxed mb-8">
+                {content.introduction}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Service Coverage */}
+        <div className="bg-white rounded-2xl shadow-md p-8 lg:p-10 mb-12">
+          <h2 className="font-display text-3xl lg:text-4xl font-bold text-[hsl(var(--asphalt-grey))] mb-6">
+            Areas We Serve in {location.name}
+          </h2>
+          <div className="prose prose-lg max-w-none text-[hsl(var(--asphalt-grey))]">
+            <p className="text-lg leading-relaxed">
+              {content.serviceCoverage}
+            </p>
+          </div>
+        </div>
+
+        {/* Local Weather & Conditions */}
+        <div className="bg-card rounded-2xl shadow-md p-8 lg:p-10 mb-12">
+          <h2 className="font-display text-3xl lg:text-4xl font-bold text-[hsl(var(--asphalt-grey))] mb-6">
+            {location.name} Weather & Roofing Challenges
+          </h2>
+          <div className="prose prose-lg max-w-none text-[hsl(var(--asphalt-grey))]">
+            <p className="text-lg leading-relaxed">
+              {content.localWeather}
             </p>
           </div>
         </div>
@@ -86,13 +118,18 @@ const LocationDetail = ({ location }: LocationDetailProps) => {
         </div>
 
         {/* Services We Provide */}
-        <div className="mb-12">
+        <div className="bg-white rounded-2xl shadow-md p-8 lg:p-10 mb-12">
           <h2 className="font-display text-3xl lg:text-4xl font-bold text-[hsl(var(--asphalt-grey))] mb-6">
             Services We Provide in {location.name}
           </h2>
-          <div className="grid md:grid-cols-2 gap-4">
+          <div className="prose prose-lg max-w-none text-[hsl(var(--asphalt-grey))] mb-6">
+            <p className="text-lg leading-relaxed">
+              {content.servicesProvided}
+            </p>
+          </div>
+          <div className="grid md:grid-cols-2 gap-4 mt-6">
             {roofingServices.map((service, index) => (
-              <div key={index} className="flex items-start gap-3 p-4 bg-white rounded-lg shadow-sm border border-gray-200">
+              <div key={index} className="flex items-start gap-3 p-4 bg-gray-50 rounded-lg border border-gray-200">
                 <Check className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
                 <span className="text-[hsl(var(--asphalt-grey))]">{service}</span>
               </div>
@@ -100,14 +137,39 @@ const LocationDetail = ({ location }: LocationDetailProps) => {
           </div>
         </div>
 
+        {/* Local Areas */}
+        <div className="bg-card rounded-2xl shadow-md p-8 lg:p-10 mb-12">
+          <h2 className="font-display text-3xl lg:text-4xl font-bold text-[hsl(var(--asphalt-grey))] mb-6">
+            Areas We Cover in {location.name}
+          </h2>
+          <div className="prose prose-lg max-w-none text-[hsl(var(--asphalt-grey))]">
+            <p className="text-lg leading-relaxed mb-6">
+              {content.localAreas}
+            </p>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3 mt-6">
+            {location.serviceAreas.map((area, index) => (
+              <div key={index} className="flex items-center gap-2 p-3 bg-white rounded-lg border border-gray-200">
+                <MapPin className="w-4 h-4 text-red-600 flex-shrink-0" />
+                <span className="text-[hsl(var(--asphalt-grey))]">{area}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* Why Choose Us */}
-        <div className="mb-12">
+        <div className="bg-white rounded-2xl shadow-md p-8 lg:p-10 mb-12">
           <h2 className="font-display text-3xl lg:text-4xl font-bold text-[hsl(var(--asphalt-grey))] mb-6">
             Why Choose IC Roofing in {location.name}?
           </h2>
-          <div className="space-y-4">
+          <div className="prose prose-lg max-w-none text-[hsl(var(--asphalt-grey))]">
+            <p className="text-lg leading-relaxed mb-6">
+              {content.whyChooseUs}
+            </p>
+          </div>
+          <div className="space-y-4 mt-6">
             {reasons.map((reason, index) => (
-              <div key={index} className="flex items-start gap-3 p-4 bg-white rounded-lg shadow-sm border border-gray-200">
+              <div key={index} className="flex items-start gap-3 p-4 bg-gray-50 rounded-lg border border-gray-200">
                 <div className="w-6 h-6 bg-red-600 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
                   <span className="text-white text-sm font-bold">{index + 1}</span>
                 </div>
@@ -118,36 +180,37 @@ const LocationDetail = ({ location }: LocationDetailProps) => {
         </div>
 
         {/* Common Service Locations */}
-        <div className="mb-12">
-          <h2 className="font-display text-3xl lg:text-4xl font-bold text-[hsl(var(--asphalt-grey))] mb-6">
-            Areas We Service in {location.name}
-          </h2>
-          <div className="bg-white rounded-lg shadow-sm p-6 border border-gray-200">
-            <p className="text-[hsl(var(--asphalt-grey))] mb-4">
-              We provide roofing services throughout the {location.name} area, including:
-            </p>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3">
-              {location.serviceAreas.map((area, index) => (
-                <div key={index} className="flex items-center gap-2">
-                  <MapPin className="w-4 h-4 text-red-600 flex-shrink-0" />
-                  <span className="text-[hsl(var(--asphalt-grey))]">{area}</span>
+        {location.commonServiceLocations.length > 0 && (
+          <div className="bg-card rounded-2xl shadow-md p-8 lg:p-10 mb-12">
+            <h2 className="font-display text-3xl lg:text-4xl font-bold text-[hsl(var(--asphalt-grey))] mb-6">
+              Common Service Locations in {location.name}
+            </h2>
+            <div className="grid md:grid-cols-2 gap-4">
+              {location.commonServiceLocations.map((loc, index) => (
+                <div key={index} className="flex items-center gap-3 p-4 bg-white rounded-lg border border-gray-200">
+                  <MapPin className="w-5 h-5 text-red-600 flex-shrink-0" />
+                  <span className="text-[hsl(var(--asphalt-grey))]">{loc}</span>
                 </div>
               ))}
             </div>
           </div>
-        </div>
+        )}
 
-        {/* Common Service Locations */}
-        {location.commonServiceLocations.length > 0 && (
-          <div className="mb-12">
-            <h2 className="font-display text-3xl lg:text-4xl font-bold text-[hsl(var(--asphalt-grey))] mb-6">
-              Common Service Locations
+        {/* FAQ */}
+        {content.faq && (
+          <div className="bg-white rounded-3xl shadow-lg p-8 lg:p-12 mb-12">
+            <h2 className="font-display text-3xl lg:text-4xl font-bold text-[hsl(var(--asphalt-grey))] mb-8">
+              Frequently Asked Questions
             </h2>
-            <div className="grid md:grid-cols-2 gap-4">
-              {location.commonServiceLocations.map((loc, index) => (
-                <div key={index} className="flex items-center gap-3 p-4 bg-white rounded-lg shadow-sm border border-gray-200">
-                  <MapPin className="w-5 h-5 text-red-600 flex-shrink-0" />
-                  <span className="text-[hsl(var(--asphalt-grey))]">{loc}</span>
+            <div className="space-y-6">
+              {content.faq.map((item, index) => (
+                <div key={index} className="border-b border-gray-200 pb-6 last:border-b-0 last:pb-0">
+                  <h3 className="font-display text-xl font-bold text-[hsl(var(--asphalt-grey))] mb-3">
+                    {item.question}
+                  </h3>
+                  <p className="text-lg text-[hsl(var(--asphalt-grey))] opacity-80 leading-relaxed">
+                    {item.answer}
+                  </p>
                 </div>
               ))}
             </div>

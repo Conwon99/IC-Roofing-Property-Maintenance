@@ -47,7 +47,7 @@ const {
     <!-- Enhanced JSON-LD Schema for LocalBusiness -->
     <script type="application/ld+json" set:html={`${JSON.stringify({
       "@context": "https://schema.org",
-      "@type": ["LocalBusiness", "RoofingContractor", "HomeAndConstructionBusiness"],
+      "@type": ["LocalBusiness", "ProfessionalService", "HomeImprovementContractor", "RoofingContractor"],
       "name": "IC Roofing & Property Maintenance",
       "alternateName": "IC Roofing",
       "description": description,
@@ -56,9 +56,11 @@ const {
       "email": "icroofingayrshire@gmail.com",
       "address": {
         "@type": "PostalAddress",
+        "streetAddress": "Kilmarnock",
         "addressLocality": "Kilmarnock",
         "addressRegion": "Ayrshire",
-        "addressCountry": "United Kingdom"
+        "postalCode": "KA1",
+        "addressCountry": "GB"
       },
       "geo": {
         "@type": "GeoCoordinates",
@@ -67,17 +69,106 @@ const {
       },
       "areaServed": [
         { "@type": "City", "name": "Kilmarnock", "containedInPlace": { "@type": "AdministrativeArea", "name": "Ayrshire" } },
+        { "@type": "City", "name": "Ayr", "containedInPlace": { "@type": "AdministrativeArea", "name": "Ayrshire" } },
+        { "@type": "City", "name": "Irvine", "containedInPlace": { "@type": "AdministrativeArea", "name": "Ayrshire" } },
+        { "@type": "City", "name": "Troon", "containedInPlace": { "@type": "AdministrativeArea", "name": "Ayrshire" } },
+        { "@type": "City", "name": "Prestwick", "containedInPlace": { "@type": "AdministrativeArea", "name": "Ayrshire" } },
+        { "@type": "City", "name": "Ardrossan", "containedInPlace": { "@type": "AdministrativeArea", "name": "Ayrshire" } },
+        { "@type": "City", "name": "Largs", "containedInPlace": { "@type": "AdministrativeArea", "name": "Ayrshire" } },
+        { "@type": "City", "name": "Cumnock", "containedInPlace": { "@type": "AdministrativeArea", "name": "Ayrshire" } },
+        { "@type": "City", "name": "Maybole", "containedInPlace": { "@type": "AdministrativeArea", "name": "Ayrshire" } },
+        { "@type": "City", "name": "Girvan", "containedInPlace": { "@type": "AdministrativeArea", "name": "Ayrshire" } },
         { "@type": "AdministrativeArea", "name": "Ayrshire", "containedInPlace": { "@type": "Country", "name": "Scotland" } },
         { "@type": "AdministrativeArea", "name": "Scotland" }
       ],
       "serviceType": [
-        "Roof Repairs", "New Roofs & Re-roofs", "Emergency Roofing", "Chimney Work",
-        "Re-pointing", "Moss Removal", "Roof Cleaning", "Property Maintenance",
-        "Storm Damage Repairs", "Fencing Installation"
+        "Roof Repairs",
+        "New Roofs & Re-roofs",
+        "Emergency Roofing",
+        "Chimney Work",
+        "Re-pointing",
+        "Moss Removal",
+        "Roof Cleaning",
+        "Property Maintenance",
+        "Storm Damage Repairs",
+        "Leak Detection",
+        "Tile & Slate Replacement",
+        "Gutter Repairs",
+        "Roof Inspections",
+        "Insurance Work",
+        "Roof Restoration"
       ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Roofing Services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "New Roofs & Re-roofs",
+              "description": "Complete roof installations and full re-roofs with quality materials and professional finish.",
+              "provider": {
+                "@type": "LocalBusiness",
+                "name": "IC Roofing & Property Maintenance"
+              },
+              "areaServed": {
+                "@type": "AdministrativeArea",
+                "name": "Ayrshire"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Roof Repairs",
+              "description": "Fast, reliable repairs for leaks, storm damage, and broken tiles.",
+              "provider": {
+                "@type": "LocalBusiness",
+                "name": "IC Roofing & Property Maintenance"
+              },
+              "areaServed": {
+                "@type": "AdministrativeArea",
+                "name": "Ayrshire"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Emergency Roofing",
+              "description": "24/7 emergency call-outs for urgent roofing problems.",
+              "provider": {
+                "@type": "LocalBusiness",
+                "name": "IC Roofing & Property Maintenance"
+              },
+              "areaServed": {
+                "@type": "AdministrativeArea",
+                "name": "Ayrshire"
+              }
+            }
+          }
+        ]
+      },
       "openingHours": [
         "Mo-Su 00:00-23:59"
       ],
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "00:00",
+        "closes": "23:59"
+      },
       "priceRange": "$$",
       "image": [
         "https://icroofingayrshire.co.uk/Hero/heroj.jpg",
@@ -94,6 +185,12 @@ const {
         "reviewCount": "5",
         "bestRating": "5",
         "worstRating": "1"
+      },
+      "makesOffer": {
+        "@type": "Offer",
+        "description": "Free quotes for all roofing services",
+        "price": "0",
+        "priceCurrency": "GBP"
       }
     })}`} />
     
