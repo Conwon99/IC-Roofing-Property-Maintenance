@@ -1,6 +1,7 @@
 import { MapPin, ArrowRight } from "lucide-react";
-import { trackPhoneCall, trackWhatsAppClick } from "@/utils/analytics";
+import { trackPhoneCall } from "@/utils/analytics";
 import { LOCATIONS } from "@/utils/locationData";
+import TrackedPhoneLink from "@/components/TrackedPhoneLink";
 
 type LocationDisplay = {
   name: string;
@@ -53,12 +54,6 @@ const LocationsList = () => {
 
   const handleCallClick = () => {
     trackPhoneCall('locations_page_call_button');
-    window.location.href = "tel:+447856094070";
-  };
-
-  const handleWhatsAppClick = () => {
-    trackWhatsAppClick('locations_page_whatsapp_button');
-    window.open("https://wa.me/447856094070", "_blank");
   };
 
   return (
@@ -154,18 +149,11 @@ const LocationsList = () => {
                 IC Roofing & Property Maintenance provides comprehensive roofing services throughout Ayrshire and across Scotland. Our strategically positioned team ensures rapid response times for emergency repairs and on-site roofing services.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                <button
+                <TrackedPhoneLink
                   onClick={handleCallClick}
                   className="inline-flex items-center justify-center px-6 py-3 bg-white text-red-600 hover:bg-gray-100 font-semibold rounded-full transition-colors"
-                >
-                  Call 07856 094070
-                </button>
-                <button
-                  onClick={handleWhatsAppClick}
-                  className="inline-flex items-center justify-center px-6 py-3 border-2 border-white text-white hover:bg-white/10 font-semibold rounded-full transition-colors"
-                >
-                  WhatsApp Us
-                </button>
+                  renderContent={(phoneText) => <span>Call {phoneText}</span>}
+                />
               </div>
             </div>
             <div className="bg-white/10 rounded-2xl p-6">

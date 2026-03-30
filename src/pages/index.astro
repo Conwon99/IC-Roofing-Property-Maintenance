@@ -7,6 +7,7 @@ import AboutUs from '../components/AboutUs';
 import ServicesGrid from '../components/ServicesGrid';
 import ServiceAreas from '../components/ServiceAreas';
 import Gallery from '../components/Gallery';
+import Reviews from '../components/Reviews';
 import FAQ from '../components/FAQ';
 import ContactSection from '../components/ContactSection';
 import Footer from '../components/Footer';
@@ -44,7 +45,7 @@ const faqs = [
   },
   {
     question: "Do you offer free quotes?",
-    answer: "Yes, we provide completely free, no-obligation quotes for all our services. You can request a quote by calling 07927 726622, messaging us on WhatsApp, emailing us at ryan@rbjoinery.com, or using our contact form. We'll assess your needs and provide a detailed, transparent quote with no hidden costs."
+    answer: "Yes, we provide completely free, no-obligation quotes for all our services. You can request a quote by calling 07927 726622, emailing us at ryan@rbjoinery.com, or using our contact form. We'll assess your needs and provide a detailed, transparent quote with no hidden costs."
   }
 ];
 
@@ -74,6 +75,7 @@ const faqSchema = {
     <AboutUs client:load />
     <ServicesGrid client:load />
     <Gallery client:load />
+    <Reviews client:load />
     <ServiceAreas client:load />
     <FAQ client:load />
     <ContactSection client:load />

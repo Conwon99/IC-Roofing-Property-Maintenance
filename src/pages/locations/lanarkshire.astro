@@ -1,13 +1,15 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Navigation from '../../components/Navigation';
-import PageHero from '../../components/PageHero';
+import LocationPageHero from '../../components/LocationPageHero';
+import TrustBar from '../../components/TrustBar';
 import LocationDetail from '../../components/LocationDetail';
 import Footer from '../../components/Footer';
 import ScrollDepthTracker from '../../components/ScrollDepthTracker';
 
 const location = {
   name: "Lanarkshire",
+  slug: "lanarkshire",
   description: "Professional roofing services throughout Lanarkshire, Scotland. IC Roofing provides 24/7 emergency roofing repairs and comprehensive roof maintenance for residential and commercial properties.",
   serviceAreas: ["Lanark", "Hamilton", "Motherwell", "Airdrie", "Coatbridge", "Cumbernauld", "East Kilbride"],
   commonServiceLocations: ["Town centres", "Residential areas", "Industrial estates", "Commercial districts", "Rural properties"],
@@ -23,13 +25,13 @@ const canonical = `https://icroofingayrshire.co.uk/locations/lanarkshire`;
   <main class="min-h-screen">
     <ScrollDepthTracker client:load />
     <Navigation client:load />
-    <PageHero 
-      client:load 
+    <LocationPageHero
+      client:load
       backgroundImage="/Hero/heroj.jpg"
-      title={`Professional Roofing Services in ${location.name}`}
+      locationName={location.name}
       description={location.description}
-      showContactButtons={false}
     />
+    <TrustBar client:load />
     <div class="pt-16">
       <LocationDetail client:load location={location} />
       <Footer client:load />

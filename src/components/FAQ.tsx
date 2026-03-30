@@ -1,9 +1,15 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { trackPhoneCall, trackQuoteRequest } from "@/utils/analytics";
+import TrackedPhoneLink from "@/components/TrackedPhoneLink";
 
 const FAQ = () => {
   const [openItems, setOpenItems] = useState<number[]>([]);
+  const [phoneDisplay, setPhoneDisplay] = useState("07856 094070");
+
+  useEffect(() => {
+    setPhoneDisplay("07476 958761");
+  }, []);
 
   const toggleItem = (index: number) => {
     setOpenItems(prev => 
@@ -44,7 +50,7 @@ const FAQ = () => {
     },
     {
       question: "Do you offer free quotes?",
-      answer: "Yes, we provide completely free, no-obligation quotes for all our roofing services. You can request a quote by calling 07856 094070, messaging us on WhatsApp, emailing us at icroofingayrshire@gmail.com, or using our contact form. We'll assess your needs and provide a detailed, transparent quote with no hidden costs."
+      answer: `Yes, we provide completely free, no-obligation quotes for all our roofing services. You can request a quote by calling ${phoneDisplay}, emailing us at icroofingayrshire@gmail.com, or using our contact form. We'll assess your needs and provide a detailed, transparent quote with no hidden costs.`,
     }
   ];
 
@@ -94,13 +100,11 @@ const FAQ = () => {
               Still have questions? We're here to help!
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href="tel:+447856094070"
+              <TrackedPhoneLink
                 onClick={() => trackPhoneCall('faq_section_call_button')}
                 className="inline-flex items-center justify-center px-6 py-3 bg-[hsl(var(--primary-blue))] text-white rounded-full font-semibold hover:bg-[hsl(var(--primary-blue))]/90 transition-colors"
-              >
-                Call 07856 094070
-              </a>
+                renderContent={(phoneText) => <>Call {phoneText}</>}
+              />
               <button
                 onClick={() => {
                   trackQuoteRequest('faq_section_quote_button', []);

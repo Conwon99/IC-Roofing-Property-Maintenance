@@ -4,14 +4,18 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
-import { Phone, Mail, MapPin, Clock } from "lucide-react";
-import { trackPhoneCall, trackWhatsAppClick, trackQuoteRequest, trackFormInteraction, trackEmailClick } from "@/utils/analytics";
+import { Phone } from "lucide-react";
+import LazyImage from "@/components/LazyImage";
+import { trackPhoneCall, trackQuoteRequest, trackFormInteraction } from "@/utils/analytics";
+import TrackedPhoneLink from "@/components/TrackedPhoneLink";
 
 const ContactSection = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
+    postcode: '',
+    houseNameOrNumber: '',
     message: ''
   });
   const { toast } = useToast();
@@ -30,6 +34,8 @@ const ContactSection = () => {
           name: formData.name,
           email: formData.email,
           phone: formData.phone,
+          postcode: formData.postcode,
+          houseNameOrNumber: formData.houseNameOrNumber,
           message: formData.message,
           _subject: 'Free Quote Request from Website'
         }),
@@ -48,6 +54,8 @@ const ContactSection = () => {
           name: '',
           email: '',
           phone: '',
+          postcode: '',
+          houseNameOrNumber: '',
           message: ''
         });
       } else {
@@ -65,160 +73,126 @@ const ContactSection = () => {
 
   const handleCallClick = () => {
     trackPhoneCall('contact_section_call_button');
-    window.location.href = "tel:+447856094070";
-  };
-
-  const handleMessengerClick = () => {
-    trackWhatsAppClick('contact_section_whatsapp_button');
-    window.open("https://wa.me/447856094070", "_blank");
-  };
-
-  const handleEmailClick = () => {
-    trackEmailClick('contact_section_email_link');
   };
 
   return (
-    <section id="contact-form" className="py-20 px-4 sm:px-6 lg:px-8 bg-[hsl(var(--muted))] overflow-x-hidden">
+    <section id="contact-form" className="pt-8 pb-20 px-4 sm:px-6 lg:px-8 bg-[hsl(var(--muted))] overflow-x-hidden">
       <div className="container mx-auto max-w-6xl w-full">
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 w-full pt-8">
-          {/* Contact Information */}
-          <div className="space-y-8 w-full">
-            <div>
-              <h3 className="font-display text-xl sm:text-2xl font-bold text-[hsl(var(--asphalt-grey))] mb-6">
-                Get In Touch
-              </h3>
-              <p className="text-[hsl(var(--asphalt-grey))] mb-8 text-sm sm:text-base">
-                We’re on call 24/7 for roofing emergencies and scheduled projects across Ayrshire and Scotland. Get in touch and we’ll respond quickly with expert advice.
-              </p>
-            </div>
-
-            {/* Contact Details */}
-            <div className="space-y-4 sm:space-y-6">
-              <div className="flex items-center gap-3 sm:gap-4">
-                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-red-600 rounded-full flex items-center justify-center flex-shrink-0">
-                  <Phone className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
-                </div>
-                <div>
-                  <p className="font-semibold text-[hsl(var(--asphalt-grey))] text-sm sm:text-base">Phone</p>
-                  <a href="tel:+447856094070" onClick={() => trackPhoneCall('contact_section_phone_link')} className="text-red-600 hover:underline text-sm sm:text-base">
-                    07856 094070
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3 sm:gap-4">
-                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-red-600 rounded-full flex items-center justify-center flex-shrink-0">
-                  <Mail className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
-                </div>
-                <div>
-                  <p className="font-semibold text-[hsl(var(--asphalt-grey))] text-sm sm:text-base">Email</p>
-                  <a href="mailto:icroofingayrshire@gmail.com" onClick={() => trackEmailClick('contact_section_email_display')} className="text-red-600 hover:underline text-xs sm:text-sm break-all">
-                    icroofingayrshire@gmail.com
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3 sm:gap-4">
-                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-red-600 rounded-full flex items-center justify-center flex-shrink-0">
-                  <MapPin className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
-                </div>
-                <div>
-                  <p className="font-semibold text-[hsl(var(--asphalt-grey))] text-sm sm:text-base">Service Areas</p>
-                  <p className="text-[hsl(var(--asphalt-grey))] text-sm sm:text-base">Kilmarnock • Ayrshire • All of Scotland</p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3 sm:gap-4">
-                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-red-600 rounded-full flex items-center justify-center flex-shrink-0">
-                  <Clock className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
-                </div>
-                <div>
-                  <p className="font-semibold text-[hsl(var(--asphalt-grey))] text-sm sm:text-base">Business Hours</p>
-                  <p className="text-[hsl(var(--asphalt-grey))] text-sm sm:text-base">Always open • Emergency call-outs 24/7</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Quick Contact Buttons */}
-            <div className="pt-6">
-              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start w-full">
-                <Button 
+        <div className="grid lg:grid-cols-2 gap-0 overflow-hidden rounded-2xl border border-white/10 shadow-2xl bg-[#030613]">
+          <div className="relative isolate min-h-[320px] sm:min-h-[420px] lg:min-h-[620px]">
+            <LazyImage
+              src="/Hero/heroj.jpg"
+              alt="Roofing property background"
+              className="absolute inset-0 h-full w-full object-cover z-0"
+            />
+            <div className="absolute inset-0 z-10 bg-gradient-to-r from-black/85 via-black/72 to-black/45"></div>
+            <div className="absolute inset-0 z-20 flex flex-col justify-start lg:justify-center items-start p-6 sm:p-10 lg:p-12">
+              <div className="mt-4 sm:mt-0 rounded-2xl bg-black/45 p-4 sm:p-0 sm:bg-transparent max-w-md">
+                <h3 className="font-display text-2xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight max-w-md mb-5 sm:mb-6 drop-shadow-[0_4px_14px_rgba(0,0,0,0.65)]">
+                  Get in touch for your free, no-obligation quote
+                </h3>
+                <TrackedPhoneLink
                   onClick={handleCallClick}
-                  className="flex items-center justify-center gap-3 bg-red-600 hover:bg-red-700 text-white font-semibold py-3 px-4 sm:px-6 rounded-full w-full sm:w-auto text-sm sm:text-base"
-                >
-                  <Phone className="w-4 h-4 sm:w-5 sm:h-5" />
-                  Call Now
-                </Button>
-                <Button 
-                  onClick={handleMessengerClick}
-                  className="flex items-center justify-center gap-3 bg-red-600 hover:bg-red-700 text-white font-semibold py-3 px-4 sm:px-6 rounded-full w-full sm:w-auto text-sm sm:text-base"
-                >
-                  WhatsApp
-                </Button>
+                  className="pointer-events-auto inline-flex w-fit items-center gap-3 rounded-full bg-black/60 px-5 py-3 text-white hover:bg-black/75 transition-colors shadow-lg"
+                  renderContent={(phoneText) => (
+                    <>
+                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-black/35">
+                        <Phone className="h-4 w-4" />
+                      </span>
+                      <span className="font-semibold text-base sm:text-lg">{phoneText}</span>
+                    </>
+                  )}
+                />
               </div>
             </div>
           </div>
 
           {/* Contact Form */}
-          <div className="bg-white rounded-2xl shadow-lg p-4 sm:p-6 lg:p-8 text-center lg:text-left w-full">
-            <h3 className="font-display text-xl sm:text-2xl font-bold text-[hsl(var(--asphalt-grey))] mb-4 sm:mb-6">
-              Request Your FREE Quote
-            </h3>
-            
+          <div className="bg-[#050816] p-4 sm:p-6 lg:p-8 text-left w-full">
             <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 <div>
-                  <Label htmlFor="name" className="text-[hsl(var(--asphalt-grey))] font-semibold text-sm sm:text-base">Name *</Label>
+                  <Label htmlFor="name" className="text-white/75 font-medium text-sm">Name</Label>
                   <Input
                     id="name"
                     value={formData.name}
                     onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
+                    placeholder="Name"
                     required
-                    className="mt-1 sm:mt-2 rounded-xl border-2 text-sm sm:text-base"
+                    className="mt-2 h-12 rounded-xl border-white/10 bg-[#0b1024] text-white placeholder:text-white/30 focus-visible:ring-red-500/70 focus-visible:ring-offset-0"
                   />
                 </div>
                 <div>
-                  <Label htmlFor="phone" className="text-[hsl(var(--asphalt-grey))] font-semibold text-sm sm:text-base">Phone *</Label>
+                  <Label htmlFor="phone" className="text-white/75 font-medium text-sm">Phone</Label>
                   <Input
                     id="phone"
                     type="tel"
                     value={formData.phone}
                     onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))}
+                    placeholder="Phone"
                     required
-                    className="mt-1 sm:mt-2 rounded-xl border-2 text-sm sm:text-base"
+                    className="mt-2 h-12 rounded-xl border-white/10 bg-[#0b1024] text-white placeholder:text-white/30 focus-visible:ring-red-500/70 focus-visible:ring-offset-0"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                <div>
+                  <Label htmlFor="email" className="text-white/75 font-medium text-sm">Email</Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    value={formData.email}
+                    onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
+                    placeholder="Email"
+                    required
+                    className="mt-2 h-12 rounded-xl border-white/10 bg-[#0b1024] text-white placeholder:text-white/30 focus-visible:ring-red-500/70 focus-visible:ring-offset-0"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="postcode" className="text-white/75 font-medium text-sm">Post code</Label>
+                  <Input
+                    id="postcode"
+                    value={formData.postcode}
+                    onChange={(e) => setFormData(prev => ({ ...prev, postcode: e.target.value }))}
+                    placeholder="Post code"
+                    className="mt-2 h-12 rounded-xl border-white/10 bg-[#0b1024] text-white placeholder:text-white/30 focus-visible:ring-red-500/70 focus-visible:ring-offset-0"
                   />
                 </div>
               </div>
 
               <div>
-                <Label htmlFor="email" className="text-[hsl(var(--asphalt-grey))] font-semibold text-sm sm:text-base">Email *</Label>
+                <Label htmlFor="houseNameOrNumber" className="text-white/75 font-medium text-sm">House number / name</Label>
                 <Input
-                  id="email"
-                  type="email"
-                  value={formData.email}
-                  onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
-                  required
-                  className="mt-1 sm:mt-2 rounded-xl border-2 text-sm sm:text-base"
+                  id="houseNameOrNumber"
+                  value={formData.houseNameOrNumber}
+                  onChange={(e) => setFormData(prev => ({ ...prev, houseNameOrNumber: e.target.value }))}
+                  placeholder="House number / name"
+                  className="mt-2 h-12 rounded-xl border-white/10 bg-[#0b1024] text-white placeholder:text-white/30 focus-visible:ring-red-500/70 focus-visible:ring-offset-0"
                 />
               </div>
 
-
               <div>
-                <Label htmlFor="message" className="text-[hsl(var(--asphalt-grey))] font-semibold text-sm sm:text-base">Project Details</Label>
+                <Label htmlFor="message" className="text-white/75 font-medium text-sm">Message</Label>
                 <Textarea
                   id="message"
                   value={formData.message}
                   onChange={(e) => setFormData(prev => ({ ...prev, message: e.target.value }))}
-                  placeholder="Tell us about your joinery and building needs..."
-                  className="mt-1 sm:mt-2 rounded-xl border-2 min-h-[100px] sm:min-h-[120px] text-sm sm:text-base"
+                  placeholder="Message"
+                  className="mt-2 rounded-xl border-white/10 bg-[#0b1024] text-white placeholder:text-white/30 min-h-[120px] sm:min-h-[130px] focus-visible:ring-red-500/70 focus-visible:ring-offset-0"
                 />
               </div>
 
+              <p className="text-xs sm:text-sm text-white/45 leading-relaxed flex items-start gap-2">
+                <span className="mt-0.5 inline-block h-3.5 w-3.5 rounded-[2px] border border-white/30"></span>
+                <span>By submitting this form you agree to be contacted by IC Roofing about your enquiry.</span>
+              </p>
+
               <Button 
                 type="submit" 
-                className="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-3 sm:py-4 px-4 sm:px-6 rounded-full transition-colors duration-200 text-sm sm:text-base lg:text-lg"
+                className="w-full bg-[#c79a2f] hover:bg-[#b88b25] text-[#0f1220] font-bold py-3 sm:py-4 px-4 sm:px-6 rounded-full transition-colors duration-200 text-sm sm:text-base lg:text-lg"
               >
-                Send Quote Request
+                Submit
               </Button>
             </form>
           </div>

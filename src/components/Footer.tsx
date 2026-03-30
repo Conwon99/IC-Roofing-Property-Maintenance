@@ -1,14 +1,16 @@
-import { Facebook, Instagram } from "lucide-react";
+import { Facebook, Instagram, MapPin, Phone } from "lucide-react";
 import { trackExternalLink, trackPhoneCall } from "@/utils/analytics";
 import { SERVICES } from "@/utils/serviceData";
 import { LOCATIONS } from "@/utils/locationData";
+import TrackedPhoneLink from "@/components/TrackedPhoneLink";
+
+const GOOGLE_MAPS_EMBED_URL = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2228.097486057101!2d-4.498397523040677!3d55.61172757307901!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x488843447467af25%3A0x4637132ed3c0669b!2sKilmarnock!5e0!3m2!1sen!2suk!4v1731087000000!5m2!1sen!2suk";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   const handleCallClick = () => {
     trackPhoneCall('footer_call_button');
-    window.location.href = "tel:+447856094070";
   };
 
   // Get main locations (first 6 for display)
@@ -137,6 +139,55 @@ const Footer = () => {
                 </a>
               </li>
             </ul>
+          </div>
+        </div>
+
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,0.9fr)] mb-12">
+          <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
+            <div className="aspect-[16/9]">
+              <iframe
+                src={GOOGLE_MAPS_EMBED_URL}
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="IC Roofing & Property Maintenance coverage map"
+                className="h-full w-full"
+              ></iframe>
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
+            <h4 className="font-display text-lg font-bold text-white mb-3 uppercase tracking-wide">
+              Coverage Map
+            </h4>
+            <p className="text-sm text-white/70 mb-5">
+              Based in Kilmarnock and serving Ayrshire, Glasgow, and projects across Scotland.
+            </p>
+
+            <div className="space-y-3 text-sm text-white/70 mb-6">
+              <div className="flex items-start gap-3">
+                <MapPin className="w-4 h-4 mt-0.5 text-white flex-shrink-0" />
+                <span>Kilmarnock, Ayrshire KA1</span>
+              </div>
+              <div className="flex items-start gap-3">
+                <Phone className="w-4 h-4 mt-0.5 text-white flex-shrink-0" />
+                <TrackedPhoneLink
+                  onClick={handleCallClick}
+                  className="inline-flex items-center justify-center rounded-full bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 transition-colors shadow-sm"
+                  renderContent={(phoneText) => `Call ${phoneText}`}
+                />
+              </div>
+            </div>
+
+            <a
+              href="/contact"
+              className="inline-flex items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-black hover:bg-white/90 transition-colors"
+            >
+              Request a Free Quote
+            </a>
           </div>
         </div>
 

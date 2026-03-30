@@ -1,8 +1,12 @@
 import { MapPin, Phone, Clock, Check } from "lucide-react";
-import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { Button } from "@/components/ui/button";
-import { trackPhoneCall, trackWhatsAppClick, trackQuoteRequest } from "@/utils/analytics";
+import { trackPhoneCall, trackQuoteRequest } from "@/utils/analytics";
 import { LOCATION_CONTENT, getLocationContent } from "@/utils/locationContent";
+import TrackedPhoneLink from "@/components/TrackedPhoneLink";
+import LocationAboutUs from "@/components/LocationAboutUs";
+import LocationServicesGrid from "@/components/LocationServicesGrid";
+import Gallery from "@/components/Gallery";
+import Reviews from "@/components/Reviews";
 
 type LocationDetail = {
   name: string;
@@ -20,12 +24,6 @@ interface LocationDetailProps {
 const LocationDetail = ({ location }: LocationDetailProps) => {
   const handleCallClick = () => {
     trackPhoneCall('location_detail_call_button');
-    window.location.href = "tel:+447856094070";
-  };
-
-  const handleWhatsAppClick = () => {
-    trackWhatsAppClick('location_detail_whatsapp_button');
-    window.open("https://wa.me/447856094070", "_blank");
   };
 
   const handleQuoteClick = () => {
@@ -55,12 +53,17 @@ const LocationDetail = ({ location }: LocationDetailProps) => {
   ];
 
   // Get expanded content for this location
-  const content = LOCATION_CONTENT[location.slug.toLowerCase()] || 
+  const content = (location.slug && LOCATION_CONTENT[location.slug.toLowerCase()]) || 
     getLocationContent(location.name, location.serviceAreas, location.commonServiceLocations);
 
   return (
     <section className="py-20 px-4 bg-gradient-to-b from-background to-[hsl(var(--muted))]">
       <div className="container mx-auto max-w-7xl">
+        <LocationAboutUs location={location} />
+        <LocationServicesGrid location={location} />
+        <Gallery />
+        <Reviews />
+
         {/* Main Content */}
         <div className="mb-16">
           <div className="max-w-4xl">
@@ -226,20 +229,22 @@ const LocationDetail = ({ location }: LocationDetailProps) => {
             Don't let roofing problems in {location.name} cause damage to your property. Call IC Roofing now for immediate assistance.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-6">
-            <Button
+            <TrackedPhoneLink
               onClick={handleCallClick}
-              className="bg-white text-red-600 hover:bg-gray-100 font-semibold py-6 px-8 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 text-lg"
-            >
-              <Phone className="w-5 h-5 mr-2" />
-              Call 07856 094070
-            </Button>
+              className="inline-flex items-center justify-center gap-2 bg-white text-red-600 hover:bg-gray-100 font-semibold py-6 px-8 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 text-lg"
+              renderContent={(phoneText) => (
+                <>
+                  <Phone className="w-5 h-5 mr-2" />
+                  <span>Call {phoneText}</span>
+                </>
+              )}
+            />
             <Button
-              onClick={handleWhatsAppClick}
+              onClick={handleQuoteClick}
               variant="outline"
               className="border-2 border-white text-white hover:bg-white/10 font-semibold py-6 px-8 rounded-full transition-colors text-lg"
             >
-              <WhatsAppIcon className="w-5 h-5 mr-2" />
-              WhatsApp Us
+              Get a Free Quote
             </Button>
           </div>
           <p className="text-lg font-semibold">

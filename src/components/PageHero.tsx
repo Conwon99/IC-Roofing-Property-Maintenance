@@ -1,8 +1,8 @@
-import { Phone, MapPin } from "lucide-react";
+import { Phone, MapPin, Mail } from "lucide-react";
 import LazyImage from "@/components/LazyImage";
-import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { Button } from "@/components/ui/button";
-import { trackPhoneCall, trackWhatsAppClick } from "@/utils/analytics";
+import { trackPhoneCall, trackQuoteRequest } from "@/utils/analytics";
+import TrackedPhoneLink from "@/components/TrackedPhoneLink";
 
 interface PageHeroProps {
   backgroundImage: string;
@@ -15,16 +15,15 @@ interface PageHeroProps {
 const PageHero = ({ backgroundImage, title, subtitle, description, showContactButtons = true }: PageHeroProps) => {
   const handleCallClick = () => {
     trackPhoneCall('page_hero_call_button');
-    window.location.href = "tel:+447856094070";
   };
 
-  const handleMessengerClick = () => {
-    trackWhatsAppClick('page_hero_whatsapp_button');
-    window.open("https://wa.me/447856094070", "_blank");
+  const handleMessageClick = () => {
+    trackQuoteRequest('page_hero_message_button', []);
+    window.location.href = "/contact";
   };
 
   return (
-    <section className="relative bg-background min-h-[60vh] flex items-center py-20 px-4 pt-32 overflow-hidden w-full">
+    <section className="relative bg-background min-h-[60vh] flex items-center pt-32 pb-12 px-4 overflow-hidden w-full">
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <LazyImage
@@ -66,26 +65,31 @@ const PageHero = ({ backgroundImage, title, subtitle, description, showContactBu
                   <p className="text-white text-base sm:text-lg font-semibold mb-3 text-center px-2">
                     Contact us today for a <span className="font-bold text-red-400">FREE QUOTE</span>
                   </p>
-                  <div className="flex flex-col sm:flex-row gap-4 w-full justify-center px-2">
+                  <div className="flex flex-col sm:flex-row sm:flex-nowrap sm:items-center gap-4 w-full justify-center px-2">
                     <Button 
-                      onClick={handleMessengerClick}
-                      className="inline-flex items-center justify-center gap-3 px-6 sm:px-10 py-6 sm:py-8 bg-red-600 hover:bg-red-700 text-white rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 text-base sm:text-lg"
+                      onClick={handleMessageClick}
+                      className="inline-flex items-center justify-center gap-3 px-6 sm:px-10 py-6 sm:py-8 sm:self-center bg-red-600 hover:bg-red-700 text-white rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 text-base sm:text-lg"
                     >
-                      <WhatsAppIcon className="w-8 h-8" />
-                      WhatsApp
+                      <Mail className="w-8 h-8" />
+                      Message
                     </Button>
-                    <Button 
+                    <TrackedPhoneLink
                       onClick={handleCallClick}
-                      className="inline-flex items-center gap-3 sm:gap-4 px-6 sm:px-10 py-6 sm:py-8 bg-transparent hover:bg-transparent text-white rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
-                    >
-                      <div className="w-12 h-12 sm:w-14 sm:h-14 bg-white rounded-full flex items-center justify-center shadow-md">
-                        <Phone className="w-6 h-6 sm:w-7 sm:h-7 text-red-600" />
-                      </div>
-                      <div className="flex flex-col items-start">
-                        <span className="text-sm text-gray-300 font-medium">CALL US NOW</span>
-                        <span className="text-xl sm:text-2xl md:text-3xl font-bold text-white">07856 094070</span>
-                      </div>
-                    </Button>
+                      className="inline-flex items-center gap-3 sm:gap-4 px-6 sm:px-10 py-6 sm:py-8 sm:self-center bg-transparent hover:bg-transparent text-white rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+                      renderContent={(phoneText) => (
+                        <>
+                          <div className="w-12 h-12 sm:w-14 sm:h-14 bg-white rounded-full flex items-center justify-center shadow-md">
+                            <Phone className="w-6 h-6 sm:w-7 sm:h-7 text-red-600" />
+                          </div>
+                          <div className="flex flex-col items-start justify-center leading-none">
+                            <span className="text-sm text-gray-300 font-medium leading-none">CALL US NOW</span>
+                            <span className="text-xl sm:text-2xl md:text-3xl font-bold text-white whitespace-nowrap leading-none">
+                              {phoneText}
+                            </span>
+                          </div>
+                        </>
+                      )}
+                    />
                   </div>
                 </div>
               )}

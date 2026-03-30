@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { trackQuoteRequest } from "@/utils/analytics";
+import TrackedPhoneLink from "@/components/TrackedPhoneLink";
 
 const CTA = () => {
   const handleQuoteClick = () => {
@@ -40,7 +41,18 @@ const CTA = () => {
             <ArrowRight className="w-5 h-5" />
           </Button>
           <p className="text-white/80 text-sm mt-4">
-            Or call us at <a href="tel:+447856094070" className="font-semibold underline hover:text-white transition-colors">07856 094070</a> or <a href="https://wa.me/447856094070" target="_blank" rel="noopener noreferrer" className="font-semibold underline hover:text-white transition-colors">WhatsApp</a>
+            Or call us at{" "}
+            <TrackedPhoneLink
+              className="font-semibold underline hover:text-white transition-colors"
+              renderContent={(phoneText) => phoneText}
+            />{" "}
+            or email us at{" "}
+            <a
+              href="mailto:icroofingayrshire@gmail.com"
+              className="font-semibold underline hover:text-white transition-colors"
+            >
+              icroofingayrshire@gmail.com
+            </a>
           </p>
         </div>
       </div>

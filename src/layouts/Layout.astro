@@ -1,5 +1,6 @@
 ---
 import '../index.css';
+import MobileMessageFab from '../components/MobileMessageFab.astro';
 
 interface Props {
   title?: string;
@@ -52,7 +53,7 @@ const {
       "alternateName": "IC Roofing",
       "description": description,
       "url": canonical,
-      "telephone": "+447856094070",
+      "telephone": "07856094070",
       "email": "icroofingayrshire@gmail.com",
       "address": {
         "@type": "PostalAddress",
@@ -235,6 +236,7 @@ const {
 
   <body>
     <slot />
+    <MobileMessageFab />
   </body>
 </html>
 

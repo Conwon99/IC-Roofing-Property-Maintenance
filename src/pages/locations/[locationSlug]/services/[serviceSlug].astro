@@ -1,0 +1,59 @@
+---
+import Layout from '../../../../layouts/Layout.astro';
+import Navigation from '../../../../components/Navigation';
+import PageHero from '../../../../components/PageHero';
+import ServiceDetail from '../../../../components/ServiceDetail';
+import Footer from '../../../../components/Footer';
+import ScrollDepthTracker from '../../../../components/ScrollDepthTracker';
+import { getServiceBySlug, SERVICES } from '../../../../utils/serviceData';
+import { getLocationBySlug, LOCATIONS } from '../../../../utils/locationData';
+
+export function getStaticPaths() {
+  return LOCATIONS.flatMap((location) =>
+    SERVICES.map((service) => ({
+      params: { locationSlug: location.slug, serviceSlug: service.slug },
+    }))
+  );
+}
+
+const { locationSlug, serviceSlug } = Astro.params;
+const location = locationSlug ? getLocationBySlug(locationSlug) : undefined;
+const service = serviceSlug ? getServiceBySlug(serviceSlug) : undefined;
+
+const locationName = location?.name ?? "Kilmarnock";
+
+const title = service
+  ? `${service.title} ${locationName} | IC Roofing & Property Maintenance`
+  : `Roofing Services ${locationName} | IC Roofing & Property Maintenance`;
+
+const description = service
+  ? `${service.description} Available in ${locationName}. Free quotes. Call 07856 094070.`
+  : `Professional roofing services in ${locationName}. Free quotes. Call 07856 094070.`;
+
+const canonical = service
+  ? `https://icroofingayrshire.co.uk/locations/${locationSlug}/services/${service.slug}`
+  : `https://icroofingayrshire.co.uk/locations/${locationSlug}/services/${serviceSlug}`;
+---
+
+<Layout title={title} description={description} canonical={canonical}>
+  <main class="min-h-screen">
+    <ScrollDepthTracker client:load />
+    <Navigation client:load />
+    {service && (
+      <>
+        <PageHero
+          client:load
+          backgroundImage={service.image}
+          title={`${service.title} in ${locationName}`}
+          description={service.description}
+          showContactButtons={false}
+        />
+        <div class="pt-16">
+          <ServiceDetail client:load service={service} locationName={locationName} locationSlug={locationSlug} />
+          <Footer client:load />
+        </div>
+      </>
+    )}
+  </main>
+</Layout>
+

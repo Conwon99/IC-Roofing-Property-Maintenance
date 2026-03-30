@@ -1,11 +1,10 @@
 import { Facebook } from "lucide-react";
 import LazyImage from "@/components/LazyImage";
-import WhatsAppIcon from "@/components/WhatsAppIcon";
-import { trackWhatsAppClick, trackExternalLink } from "@/utils/analytics";
+import { trackExternalLink } from "@/utils/analytics";
 
 const AboutUs = () => {
   return (
-    <section id="about" className="py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-[hsl(var(--asphalt-grey))] overflow-x-hidden">
+    <section id="about" className="pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-16 lg:pb-20 px-4 sm:px-6 lg:px-8 bg-[hsl(var(--asphalt-grey))] overflow-x-hidden">
       <div className="container mx-auto max-w-7xl w-full">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center">
           {/* Content */}
@@ -30,15 +29,6 @@ const AboutUs = () => {
                   className="w-10 h-10 sm:w-12 sm:h-12 bg-blue-600 rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors flex-shrink-0"
                 >
                   <Facebook className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
-                </a>
-                <a 
-                  href="https://wa.me/447856094070" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  onClick={() => trackWhatsAppClick('about_us_whatsapp_button')}
-                  className="w-10 h-10 sm:w-12 sm:h-12 bg-white rounded-full flex items-center justify-center hover:bg-primary/10 transition-colors flex-shrink-0"
-                >
-                  <WhatsAppIcon className="w-4 h-4 sm:w-5 sm:h-5" color="black" />
                 </a>
               </div>
             </div>

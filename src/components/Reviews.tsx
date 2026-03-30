@@ -4,25 +4,25 @@ import { trackQuoteRequest } from "@/utils/analytics";
 const Reviews = () => {
   const reviews = [
     {
-      name: "Kris Nimbley",
-      location: "Glasgow",
+      name: "Kitjoanna Wong",
+      location: "Facebook",
       rating: 5,
-      text: "Robert laid two lengths of slabs for me for my driveway. Quick and friendly service and did exactly as was asked. Very happy and good quality workmanship. Would certainly come back to Robert again in the future.",
-      service: "Monoblocking"
+      text: "Highly recommend. They finished replacing my roof with new tiles within three days. They came early every morning and hard working. Very competitive price with excellent service.",
+      service: "New Roof"
     },
     {
-      name: "Ellen Fairbairn",
-      location: "Ayrshire",
+      name: "Laura Tannock",
+      location: "Facebook",
       rating: 5,
-      text: "This is the second time I have asked this company to replace a border fence on my property. Two parts now match up and meet perfectly. Could not ask for better service. Job completed as quoted. I cannot recommend them enough for their hard work and finishing. Thanks boys!!!",
-      service: "Fencing Installation"
+      text: "Ic roofing built my all round 6ft fence for me recently and during the storm my fence hasnt moved an inch... exellent fencers and great for all of your property needs highly reccomend",
+      service: "Fencing"
     },
     {
-      name: "Wilma Jamieson",
-      location: "Glasgow",
+      name: "Jahhneean Porrterr",
+      location: "Facebook",
       rating: 5,
-      text: "Fantastic job replacing sleepers on raised bed. Very quick and efficient. Highly recommend.",
-      service: "Garden Landscaping"
+      text: "Hassle free, prompt and efficient repair on our roof after the storm! Thanks!",
+      service: "Storm Damage Repair"
     }
   ];
 
@@ -38,7 +38,16 @@ const Reviews = () => {
   };
 
   return (
-    <section id="reviews" className="py-20 px-4 relative overflow-hidden" style={{ backgroundImage: 'url(/gallery/gallery1.webp)', backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }}>
+    <section
+      id="reviews"
+      className="py-20 px-4 relative overflow-hidden"
+      style={{
+        backgroundImage: "url(/gallery/j1.jpg)",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+      }}
+    >
       {/* Dark overlay */}
       <div className="absolute inset-0 bg-black/60"></div>
       
@@ -58,15 +67,13 @@ const Reviews = () => {
           </div>
           
           {/* Contact button */}
-          <button
-            onClick={() => {
-              trackQuoteRequest('reviews_section', []);
-              document.getElementById('contact-form')?.scrollIntoView({ behavior: 'smooth' });
-            }}
-            className="bg-white border-2 border-black text-black px-8 py-4 rounded-lg font-bold text-lg hover:bg-gray-100 transition-colors inline-flex items-center gap-2"
+          <a
+            href="/contact"
+            onClick={() => trackQuoteRequest("reviews_section", [])}
+            className="bg-white border-2 border-black text-black px-8 py-4 rounded-lg font-bold text-lg hover:bg-gray-100 transition-colors inline-flex items-center gap-2 w-fit"
           >
             CONTACT US NOW <ArrowRight className="w-5 h-5" />
-          </button>
+          </a>
         </div>
 
         {/* Review Cards */}
@@ -88,12 +95,15 @@ const Reviews = () => {
                 <h4 className="font-semibold text-gray-900 text-base">
                   {review.name}
                 </h4>
+                <p className="text-xs text-gray-500 font-medium">
+                  {review.service}
+                </p>
                 {/* Facebook logo placeholder */}
                 <div className="flex items-center justify-center gap-2">
                   <div className="w-6 h-6 bg-blue-600 rounded-full flex items-center justify-center">
                     <span className="text-white text-xs font-bold">f</span>
                   </div>
-                  <span className="text-xs text-gray-500">Facebook</span>
+                  <span className="text-xs text-gray-500">{review.location}</span>
                 </div>
               </div>
             </div>

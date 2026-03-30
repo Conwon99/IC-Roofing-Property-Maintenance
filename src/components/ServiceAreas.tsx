@@ -1,6 +1,6 @@
 import { MapPin } from "lucide-react";
-import WhatsAppIcon from "@/components/WhatsAppIcon";
-import { trackPhoneCall, trackWhatsAppClick } from "@/utils/analytics";
+import { trackPhoneCall } from "@/utils/analytics";
+import TrackedPhoneLink from "@/components/TrackedPhoneLink";
 
 const ServiceAreas = () => {
   const serviceAreas = [
@@ -83,23 +83,11 @@ const ServiceAreas = () => {
                 We’re always on call for urgent repairs and large roofing projects beyond Ayrshire. Get in touch and we’ll mobilise the right crew for your location.
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
-                <a
-                  href="tel:+447856094070"
+                <TrackedPhoneLink
                   onClick={() => trackPhoneCall('service_areas_call_button')}
                   className="inline-flex items-center justify-center px-6 py-3 bg-primary text-white rounded-full font-semibold hover:bg-primary/90 transition-colors"
-                >
-                  Call 07856 094070
-                </a>
-                <a
-                  href="https://wa.me/447856094070"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackWhatsAppClick('service_areas_whatsapp_button')}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 border-2 border-primary text-primary rounded-full font-semibold hover:bg-primary hover:text-white transition-colors"
-                >
-                  <WhatsAppIcon className="w-6 h-6" />
-                  WhatsApp Us
-                </a>
+                  renderContent={(phoneText) => <>Call {phoneText}</>}
+                />
               </div>
             </div>
           </div>

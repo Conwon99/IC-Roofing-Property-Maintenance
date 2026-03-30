@@ -7,7 +7,7 @@ import Footer from '../components/Footer';
 import ScrollDepthTracker from '../components/ScrollDepthTracker';
 
 const title = "Contact Us | IC Roofing & Property Maintenance - Free Quotes in Kilmarnock, Ayrshire & Scotland";
-const description = "Contact IC Roofing & Property Maintenance for free, no-obligation quotes. Call 07856 094070, message us on WhatsApp, or use our contact form. Serving Kilmarnock, Ayrshire and all of Scotland.";
+const description = "Contact IC Roofing & Property Maintenance for free, no-obligation quotes. Call 07856 094070, email us, or use our contact form. Serving Kilmarnock, Ayrshire and all of Scotland.";
 const canonical = "https://icroofingayrshire.co.uk/contact";
 ---
 
@@ -22,10 +22,8 @@ const canonical = "https://icroofingayrshire.co.uk/contact";
       description="Get in touch with IC Roofing & Property Maintenance for free quotes on all your roofing needs. We're available 24/7 for emergencies and always happy to discuss your project."
       showContactButtons={false}
     />
-    <div class="pt-16">
-      <ContactSection client:load />
-      <Footer client:load />
-    </div>
+    <ContactSection client:load />
+    <Footer client:load />
   </main>
 </Layout>
 
