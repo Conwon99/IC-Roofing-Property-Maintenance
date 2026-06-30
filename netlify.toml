@@ -3,10 +3,13 @@
   command = "npm run build"
 
 [build.environment]
-  NODE_VERSION = "18"
+  NODE_VERSION = "20"
 
-# Astro generates static files, so no SPA redirect needed
-# All routes are pre-generated as static HTML files
+# Serve the Astro-generated 404 page for any unmatched routes
+[[redirects]]
+  from = "/*"
+  to = "/404"
+  status = 404
 
 [[headers]]
   for = "/*"
